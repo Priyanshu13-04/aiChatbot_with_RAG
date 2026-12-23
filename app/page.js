@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -19,6 +19,17 @@ export default function Home() {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  // Auto-scroll reference
+  const messagesEndRef = useRef(null);
+
+  // Automatically scroll to the latest message
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
+  }, [messages, loading]);
 
   // Switch between modes
   function switchMode(nextMode) {
@@ -111,6 +122,7 @@ export default function Home() {
     setError("");
     setQuestion("");
 
+    // Add user's question immediately
     setMessages((old) => [
       ...old,
       { role: "user", content: cleanQuestion },
@@ -141,6 +153,7 @@ export default function Home() {
         throw new Error(data.error || "Request failed.");
       }
 
+      // Add AI response
       setMessages((old) => [
         ...old,
         {
@@ -186,25 +199,26 @@ export default function Home() {
 
         </div>
 
-        
         {/* Mode Switch */}
         <div className="relative flex items-center gap-1 border border-amber-400/30 rounded-full p-1.5 bg-[#111]">
 
           {/* Sliding animated background */}
           <div
-            className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] rounded-full bg-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.2)] transition-all duration-500 ease-in-out ${mode === "normal"
+            className={`absolute top-1.5 bottom-1.5 w-[calc(50%-6px)] rounded-full bg-amber-400 shadow-[0_0_15px_rgba(251,191,36,0.2)] transition-all duration-500 ease-in-out ${
+              mode === "normal"
                 ? "left-1.5"
                 : "left-[calc(50%+0px)]"
-              }`}
+            }`}
           />
 
           {/* Normal AI */}
           <button
             onClick={() => switchMode("normal")}
-            className={`relative z-10 px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${mode === "normal"
+            className={`relative z-10 px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
+              mode === "normal"
                 ? "text-black"
                 : "text-gray-400 hover:text-white"
-              }`}
+            }`}
           >
             Normal AI
           </button>
@@ -212,10 +226,11 @@ export default function Home() {
           {/* RAG PDF */}
           <button
             onClick={() => switchMode("pdf")}
-            className={`relative z-10 px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${mode === "pdf"
+            className={`relative z-10 px-3 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 ${
+              mode === "pdf"
                 ? "text-black"
                 : "text-gray-400 hover:text-white"
-              }`}
+            }`}
           >
             RAG PDF
           </button>
@@ -223,7 +238,6 @@ export default function Home() {
         </div>
 
       </nav>
-
 
       {/* Main Body */}
       <div className="flex flex-1 min-h-0 overflow-hidden flex-col md:flex-row">
@@ -244,7 +258,6 @@ export default function Home() {
                   Upload a PDF to start chatting
                 </p>
               </div>
-
 
               {/* Upload Section */}
               <div className="mt-8 border border-dashed border-amber-400/50 rounded-2xl p-6 flex flex-col items-center text-center bg-amber-400/[0.03]">
@@ -297,7 +310,6 @@ export default function Home() {
                 </p>
 
               </div>
-
 
               {/* Uploaded Document */}
               <div className="mt-8">
@@ -388,16 +400,12 @@ export default function Home() {
 
           )}
 
-
-          {/* Sidebar Footer */}
-
         </aside>
-
 
         {/* Right Chat Section */}
         <main className="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
 
-          {/* Chat Header - Fixed */}
+          {/* Chat Header */}
           <div className="shrink-0 px-6 md:px-10 py-5 border-b border-white/10 flex justify-between items-center">
 
             <div>
@@ -419,8 +427,7 @@ export default function Home() {
 
           </div>
 
-
-          {/* Chat Messages - ONLY THIS SECTION SCROLLS */}
+          {/* Chat Messages - Only this section scrolls */}
           <div className="flex-1 min-h-0 p-5 md:p-10 overflow-y-auto overscroll-contain">
 
             <div className="max-w-4xl mx-auto">
@@ -456,16 +463,16 @@ export default function Home() {
 
               )}
 
-
               {/* Messages */}
               {messages.map((message, index) => (
 
                 <div
                   key={index}
-                  className={`flex gap-3 mb-7 ${message.role === "user"
+                  className={`flex gap-3 mb-7 ${
+                    message.role === "user"
                       ? "justify-end"
                       : "justify-start"
-                    }`}
+                  }`}
                 >
 
                   {message.role === "assistant" && (
@@ -474,21 +481,28 @@ export default function Home() {
                     </div>
                   )}
 
-                  <div className={`max-w-[85%] min-w-0 ${message.role === "user" ? "order-first" : ""
-                    }`}>
+                  <div
+                    className={`max-w-[85%] min-w-0 ${
+                      message.role === "user" ? "order-first" : ""
+                    }`}
+                  >
 
-                    <p className={`text-xs mb-2 font-medium ${message.role === "user"
-                        ? "text-right text-gray-500"
-                        : "text-amber-400"
-                      }`}>
+                    <p
+                      className={`text-xs mb-2 font-medium ${
+                        message.role === "user"
+                          ? "text-right text-gray-500"
+                          : "text-amber-400"
+                      }`}
+                    >
                       {message.role === "user" ? "YOU" : "AI ASSISTANT"}
                     </p>
 
                     <div
-                      className={`rounded-2xl p-4 text-sm leading-7 break-words ${message.role === "user"
+                      className={`rounded-2xl p-4 text-sm leading-7 break-words ${
+                        message.role === "user"
                           ? "bg-amber-400 text-black rounded-br-sm"
                           : "bg-[#141414] border border-white/10 text-gray-300 rounded-tl-sm"
-                        }`}
+                      }`}
                     >
 
                       {message.role === "assistant" ? (
@@ -513,7 +527,6 @@ export default function Home() {
 
               ))}
 
-
               {/* Loading Indicator */}
               {loading && (
                 <div className="flex items-center gap-3 mb-6">
@@ -531,12 +544,14 @@ export default function Home() {
                 </div>
               )}
 
+              {/* Auto-scroll target */}
+              <div ref={messagesEndRef} />
+
             </div>
 
           </div>
 
-
-          {/* Error Message - Fixed */}
+          {/* Error Message */}
           {error && (
             <div className="shrink-0 px-5 md:px-10">
               <div
@@ -548,8 +563,7 @@ export default function Home() {
             </div>
           )}
 
-
-          {/* Chat Input - Fixed */}
+          {/* Chat Input */}
           <div className="shrink-0 border-t border-white/10 p-5 md:px-10 md:py-3">
 
             <div className="max-w-4xl mx-auto">
@@ -581,7 +595,7 @@ export default function Home() {
                   }
                   className="bg-amber-400 hover:bg-amber-300 text-black rounded-xl px-5 py-3 font-semibold text-sm transition disabled:opacity-40 disabled:cursor-not-allowed"
                 >
-                  {loading ? "..." : "Send "}
+                  {loading ? "..." : "Send"}
                 </button>
 
               </form>
