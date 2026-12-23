@@ -1,36 +1,153 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# AI Chatbot with PDF RAG
 
-## Getting Started
+An AI-powered chatbot built with **Next.js, Node.js, LangChain, and Pinecone** that allows users to interact with AI in two modes: normal AI chat and PDF-based Retrieval-Augmented Generation (RAG).
 
-First, run the development server:
+Upload your own PDF and ask questions about its content. The chatbot retrieves relevant information from the uploaded document and generates context-aware answers using an LLM.
+
+## Features
+
+- **Two Chat Modes:** Switch between Normal AI Chat and PDF RAG Chat.
+- **PDF Upload:** Upload PDF documents and process their content.
+- **Document-Based Question Answering:** Ask questions and get answers based on the uploaded PDF.
+- **RAG Implementation:** Uses embeddings and vector similarity search to retrieve relevant document chunks.
+- **Vector Database:** Stores document embeddings in Pinecone.
+- **Markdown Responses:** Displays AI responses with formatted text, headings, lists, tables, and code blocks.
+- **Responsive UI:** Clean and modern interface with a dark theme.
+- **Animated Mode Switch:** Smooth transition between chat modes.
+
+## Tech Stack
+
+**Frontend**
+- Next.js
+- React.js
+- Tailwind CSS
+- React Markdown
+- Remark GFM
+
+**Backend & AI**
+- Node.js
+- Express.js (if used in your backend)
+- LangChain
+- Groq LLM API
+- Pinecone Vector Database
+
+## How It Works
+
+### 1. Normal AI Chat
+- User enters a question.
+- The question is sent to the AI backend.
+- The LLM generates a response.
+- The answer is displayed in the chat interface.
+
+### 2. PDF RAG Chat
+- User uploads a PDF document.
+- The backend extracts and processes the PDF text.
+- The document is divided into smaller chunks.
+- Embeddings are generated for the chunks.
+- The embeddings are stored in Pinecone under a document-specific namespace.
+- When the user asks a question, relevant chunks are retrieved using similarity search.
+- The retrieved context is passed to the LLM to generate a relevant answer.
+
+## Project Structure
+
+```text
+rag-chatbot/
+│
+├── app/
+│   ├── api/
+│   │   ├── chat/
+│   │   └── pdf/
+│   │       ├── upload/
+│   │       └── ask/
+│   ├── components/
+│   ├── globals.css
+│   ├── layout.js
+│   └── page.js
+│
+├── public/
+├── .env.local
+├── .gitignore
+├── next.config.js
+├── package.json
+└── README.md
+```
+
+*Note: Adjust the structure above to match your actual project folders.*
+
+## Installation and Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd YOUR_REPOSITORY
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env.local` file in the project root and add your API credentials:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+PINECONE_API_KEY=your_pinecone_api_key
+```
+
+Add any other environment variables required by your backend.
+
+**Important:** Never upload API keys or environment files containing secrets to GitHub.
+
+### 5. Run the Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Environment & Requirements
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Node.js
+- npm
+- Groq API account
+- Pinecone account and configured index
 
-## Learn More
+## Future Improvements
 
-To learn more about Next.js, take a look at the following resources:
+- Chat history and conversation memory.
+- Support for multiple PDF documents.
+- Streaming AI responses.
+- Source citations with page numbers.
+- PDF preview inside the application.
+- Improved document management.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Learning Outcomes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Through this project, I explored and implemented:
 
-## Deploy on Vercel
+- Retrieval-Augmented Generation (RAG).
+- Document loading and text chunking.
+- Text embeddings and vector databases.
+- Semantic similarity search.
+- LangChain integration with LLMs.
+- Building AI-powered full-stack applications.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Author
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Priyanshu**
+
+GitHub: [@Priyanshu13-04](https://github.com/Priyanshu13-04)
+
+---
+
+If you find this project interesting, feel free to explore the repository!
