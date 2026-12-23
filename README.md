@@ -51,69 +51,42 @@ Upload your own PDF and ask questions about its content. The chatbot retrieves r
 ## Project Structure
 
 ```text
-rag-chatbot/
+
+rag_chatbot/
 │
 ├── app/
 │   ├── api/
 │   │   ├── chat/
 │   │   └── pdf/
-│   │       ├── upload/
-│   │       └── ask/
-│   ├── components/
+│   │
+│   ├── favicon.ico
 │   ├── globals.css
 │   ├── layout.js
 │   └── page.js
 │
+├── lib/
+│   ├── ask.js
+│   ├── ingest.js
+│   ├── llm.js
+│   └── pinecone.js
+│
 ├── public/
-├── .env.local
-├── .gitignore
-├── next.config.js
+│   ├── file.svg
+│   ├── globe.svg
+│   └── window.svg
+│
+├── create-index.js
+├── eslint.config.mjs
+├── jsconfig.json
+├── next.config.mjs
 ├── package.json
+├── package-lock.json
+├── .gitignore
+├── AGENTS.md
 └── README.md
+
 ```
 
-*Note: Adjust the structure above to match your actual project folders.*
-
-## Installation and Setup
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
-cd YOUR_REPOSITORY
-```
-
-### 3. Install Dependencies
-
-```bash
-npm install
-```
-
-### 4. Configure Environment Variables
-
-Create a `.env.local` file in the project root and add your API credentials:
-
-```env
-GROQ_API_KEY=your_groq_api_key
-PINECONE_API_KEY=your_pinecone_api_key
-```
-
-Add any other environment variables required by your backend.
-
-**Important:** Never upload API keys or environment files containing secrets to GitHub.
-
-### 5. Run the Development Server
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Environment & Requirements
 
@@ -122,14 +95,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 - Groq API account
 - Pinecone account and configured index
 
-## Future Improvements
 
-- Chat history and conversation memory.
-- Support for multiple PDF documents.
-- Streaming AI responses.
-- Source citations with page numbers.
-- PDF preview inside the application.
-- Improved document management.
 
 ## Learning Outcomes
 
